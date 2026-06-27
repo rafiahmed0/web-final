@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
+</head>
+
+<body>
+    <div class="container mt-5" style="max-width: 500px;">
+        <h2>Create an Account</h2>
+        <form>
+            <div class="mb-3">
+                <label for="signupName" class="form-label">Full Name</label>
+                <input type="text" class="form-control" id="signupName" placeholder="Enter your name" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="signupEmail" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="signupEmail" placeholder="Enter email" required>
+            </div>
+            
+            <div class="mb-3">
+                <label for="signupPass" class="form-label">Password</label>
+                <input type="password" class="form-control" id="signupPass" placeholder="Enter password" required>
+            </div>
+            
+            <button type="button" class="btn btn-success" onclick="RegisterUser()">Sign Up</button>
+            <a href="login.html" class="btn btn-link">Already have an account? Log In</a>
+            
+            <div class="mt-3 text-success" id="signupResult"></div>
+        </form>
+    </div>
+
+    <script>
+        function RegisterUser() {
+            // ইনপুট ফিল্ড থেকে ভ্যালুগুলো নেওয়া হচ্ছে
+            let name = document.getElementById("signupName").value;
+            let email = document.getElementById("signupEmail").value;
+            let pass = document.getElementById("signupPass").value;
+
+            // ফিল্ডগুলো খালি আছে কিনা চেক করা হচ্ছে
+            if(name == "" || email == "" || pass == "") {
+                document.getElementById("signupResult").className = "mt-3 text-danger";
+                document.getElementById("signupResult").innerText = "Please fill all fields!";
+                return;
+            }
+
+            // localStorage-এ ভ্যালুগুলো সেভ করা হচ্ছে যাতে লগইন পেজ এটা এক্সেস করতে পারে
+            localStorage.setItem("registeredEmail", email);
+            localStorage.setItem("registeredPass", pass);
+
+            document.getElementById("signupResult").className = "mt-3 text-success";
+            document.getElementById("signupResult").innerText = "Registration Successful! Redirecting to login...";
+
+            // ২ সেকেন্ড পর অটোমেটিক লগইন পেজে নিয়ে যাবে
+            setTimeout(function() {
+                window.location.href = "login.html"; // আপনার লগইন ফাইলের নাম যদি অন্য হয় তবে পরিবর্তন করে নিবেন
+            }, 2000);
+        }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM"
+        crossorigin="anonymous"></script>
+</body>
+
+</html>
